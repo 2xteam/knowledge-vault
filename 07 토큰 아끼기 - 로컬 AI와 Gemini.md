@@ -13,8 +13,11 @@
 
 ## 할 일
 1. Gemini 키: https://aistudio.google.com › Get API key 🙋 → 키체인에 저장(04 문서 참고).
-2. 로컬 모델: `brew install ollama && brew services start ollama` → `ollama pull qwen3.5:9b` (맥 메모리 16GB 기준 9b 정도가 한계)
-3. `scripts/yt-summarize.sh` 를 봇 폴더에 복사하고, 키체인 이름을 자기 것으로 바꾼다.
+2. 로컬 모델(Ollama):
+   - Mac: `brew install ollama && brew services start ollama`
+   - 윈도우: https://ollama.com 설치 파일 (설치하면 자동 시작)
+   - 그다음 `ollama pull qwen3.5:9b` (메모리 16GB 기준 9b 정도가 한계. 윈도우에 그래픽카드가 있으면 더 빠르다)
+3. `scripts/yt-summarize.sh` 를 봇 폴더에 복사하고, 키체인 이름을 자기 것으로 바꾼다(Mac용. 윈도우는 AI에게 PowerShell로 바꿔 달라고 한다).
 
 ## 주의
 - 로컬 모델이 세금 공제 숫자를 다른 기준으로 바꿔 쓴 적이 있다 → **최종 브리핑의 숫자는 원문에서 다시 확인**하라고 지시서에 적는다.
