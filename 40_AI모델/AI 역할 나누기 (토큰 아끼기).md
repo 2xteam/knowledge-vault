@@ -1,4 +1,6 @@
-# 07 토큰 아끼기 - 로컬 AI와 Gemini
+# AI 역할 나누기 (토큰 아끼기)
+
+> 분류: AI 모델 · 필요한 것: 없음 (Orca 없이도 적용 가능) · 예시: [[유튜브 요약 브리핑]]
 
 유료 AI는 읽는 만큼 한도를 쓴다. 유튜브 자막 하나 ≈ 7,000토큰, 요약본 ≈ 500토큰. 긴 글은 무료 AI가 먼저 줄이고, 판단은 유료 AI가.
 
@@ -12,12 +14,12 @@
 순서: Gemini → 막히면 로컬 → 둘 다 안 되면 클로드. 스크립트가 자동으로 넘어가게.
 
 ## 할 일
-1. Gemini 키: https://aistudio.google.com › Get API key 🙋 → 키체인에 저장(04 문서 참고).
+1. Gemini 키: https://aistudio.google.com › Get API key 🙋 → 키체인에 저장([[Orca 봇 만들기]]의 키 보관 참고).
 2. 로컬 모델(Ollama):
    - Mac: `brew install ollama && brew services start ollama`
    - 윈도우: https://ollama.com 설치 파일 (설치하면 자동 시작)
    - 그다음 `ollama pull qwen3.5:9b` (메모리 16GB 기준 9b 정도가 한계. 윈도우에 그래픽카드가 있으면 더 빠르다)
-3. `scripts/yt-summarize.sh` 를 봇 폴더에 복사하고, 키체인 이름을 자기 것으로 바꾼다(Mac용. 윈도우는 AI에게 PowerShell로 바꿔 달라고 한다).
+3. `_scripts/yt-summarize.sh` 를 봇 폴더에 복사하고, 키체인 이름을 자기 것으로 바꾼다(Mac용. 윈도우는 AI에게 PowerShell로 바꿔 달라고 한다).
 
 ## 주의
 - 로컬 모델이 세금 공제 숫자를 다른 기준으로 바꿔 쓴 적이 있다 → **최종 브리핑의 숫자는 원문에서 다시 확인**하라고 지시서에 적는다.
