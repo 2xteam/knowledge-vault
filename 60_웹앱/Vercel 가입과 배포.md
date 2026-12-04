@@ -8,12 +8,21 @@
 2. 플랜은 **Hobby**(무료). 돈 받는 서비스면 Pro가 필요하다([[웹앱 구조 한눈에]]).
 3. 대시보드 **Add New… → Project**
 4. 내 저장소(`my-idea-app`) 옆 **Import**. 저장소가 안 보이면 **Adjust GitHub App Permissions**에서 그 저장소 접근을 허용 🙋
-5. Framework는 Next.js로 자동 인식된다. 설정은 그대로 두고 **Deploy**
+5. **Framework Preset이 Next.js인지 확인**(아래 함정) → **Deploy**
 6. 끝나면 `https://my-idea-app.vercel.app` 같은 주소가 나온다.
 
 ## 확인
 - [ ] 주소를 열면 "셋팅이 아직 안 됐어요" 안내가 보인다
 - [ ] `주소/setup` 에 빨간불 3개(데이터베이스, 파일 저장소, 관리자 비밀번호) → 정상. 이제 하나씩 붙인다
+
+## 함정: Framework Preset이 Other면 조용히 404
+빌드는 성공(Ready)인데 `/`가 404. `내앱.vercel.app`까지 404라 도메인 문제로 착각하기 쉽다. **빈 저장소로 프로젝트를 먼저 만들면** 감지할 게 없어서 Other로 잡힌다.
+- 가려내는 법: `public/` 안의 파일(예: `/favicon.ico`)은 200인데 `/`만 404면 이 문제. 도메인 문제면 둘 다 404.
+- 해결: 프로젝트 Settings › Build and Deployment에서 Next.js로 바꾸거나, 저장소에 `vercel.json`을 두면 다시 어긋나지 않는다.
+  ```json
+  { "framework": "nextjs", "regions": ["icn1"] }
+  ```
+  `regions: icn1`은 서버 함수를 **서울**에서 돌게 한다. 기본값이 미국일 수 있어서, Atlas를 서울에 두고 함수가 미국이면 질문할 때마다 바다를 건넌다. Hobby에서도 된다. webapp-starter에는 이 파일이 들어 있다.
 
 ## 알아 둘 것
 - **환경변수를 넣거나 바꾸면 Redeploy해야 반영된다.** Deployments → 맨 위 배포의 ⋯ → Redeploy.

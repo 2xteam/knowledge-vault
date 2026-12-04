@@ -28,7 +28,16 @@
 
 ## 알아 둘 것
 - `R2_PUBLIC_URL`이 없으면 사진은 앱의 `/api/image/...`를 거쳐서 보인다. 버킷을 공개로 안 열어도 되니 처음엔 비워 둔다.
-- **403 / Access Denied** → 토큰 권한이 Read만이거나 다른 버킷에 걸려 있음. 토큰을 새로 만든다.
+- **403 / Access Denied** → 토큰 문제. 이렇게 가려낸다.
+  | 결과 | 뜻 |
+  |---|---|
+  | 버킷 목록 보기만 403 | 정상(버킷 범위 토큰은 계정 전체를 못 본다) |
+  | 그 버킷 읽기·쓰기 모두 403 | 토큰이 **다른 버킷 범위**이거나 다른 계정 것 |
+  | 쓰기만 403 | 읽기 전용 토큰 → Object Read & Write로 새로 |
+  키 형식도 본다: Account ID·Access Key ID는 32자, Secret은 64자(영숫자). 형식이 맞는데 403이면 값이 잘린 게 아니라 권한 문제다.
+- 업로드 실패를 코드가 삼키면 글만 저장되고 사진이 비는 조용한 사고가 난다. `/setup`처럼 실제 접근을 확인하는 화면을 둔다.
 - Secret을 놓쳤으면 그 토큰을 지우고 새로 만들면 된다.
 - 업로드는 Vercel 서버를 거치므로 한 번에 **4MB 이하** 이미지(Vercel 요청 크기 한도). 더 큰 파일(영상)은 브라우저에서 R2로 바로 올리는 방식(presigned URL + 버킷 CORS 설정)이 필요하다.
+  - 버킷 CORS는 **Cloudflare 대시보드에서 직접** 설정한다(API로 하려면 Admin 권한 토큰이 필요).
+  - AWS SDK v3로 presigned URL을 만들면 기본 체크섬 때문에 R2가 400으로 거부한다 → `new S3Client({ ..., requestChecksumCalculation: "WHEN_REQUIRED", responseChecksumValidation: "WHEN_REQUIRED" })`
 - egress가 무료라 사진·영상이 많이 오가도 전송비가 없다. 이게 Vercel Blob 대신 R2를 쓰는 이유([[웹앱 구조 한눈에]]).
